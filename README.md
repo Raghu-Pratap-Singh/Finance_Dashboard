@@ -93,7 +93,3 @@ Each transaction object follows this structure:
 
 ---
 
-## Author
-
-Made by **Your Name**  
-[GitHub](https://github.com/your-username) • [LinkedIn](https://linkedin.com/in/your-profile)
