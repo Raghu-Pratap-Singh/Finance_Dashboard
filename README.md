@@ -1,36 +1,99 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Finance Dashboard
+
+A responsive personal finance dashboard built with **Next.js**, featuring real-time transaction tracking, data visualizations, and role-based access control.
+
+---
+
+## Features
+
+- **Transaction Management** — Add and edit transactions with amount, category, time, and type (income/expense)
+- **Live Charts** — Balance trend (line chart) and spending breakdown (bar chart) powered by Recharts
+- **Insights Panel** — Top spending category, average expense, total income, total expense, and current balance
+- **Sort Transactions** — Sort transaction history by time or by amount
+- **Role-Based Access** — Toggle between Admin (can manage transactions) and Viewer mode
+- **Dark / Light Mode** — Smooth theme toggle with CSS variables
+- **Entry Animation** — Full-screen GSAP intro animation on load
+- **Fully Responsive** — Optimized for desktop, tablet, and mobile
+
+---
+
+## Tech Stack
+
+| Technology | Purpose |
+|---|---|
+| Next.js 15 | React framework |
+| React 19 | UI library |
+| GSAP | Entry animation |
+| Recharts | Charts and data visualization |
+| CSS Variables | Theming (dark/light mode) |
+| Context API | Global state management |
+
+---
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
+- Node.js v18+
+- npm or yarn
+
+### Installation
 
 ```bash
+# Clone the repository
+git clone https://github.com/your-username/finance-dashboard.git
+
+# Navigate into the project
+cd finance-dashboard
+
+# Install dependencies
+npm install
+
+# Run the development server
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+---
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Project Structure
 
-## Learn More
+```
+finance-dashboard/
+├── app/
+│   ├── ContextAPI/
+│   │   └── Tools.js          # Global state (transactions, role)
+│   ├── Components/
+│   │   ├── Nav.js            # Navbar + transaction manager
+│   │   ├── Container.js      # Charts + insights + transaction list
+│   │   └── Entry.js          # GSAP entry animation
+│   ├── Dashboard/
+│   │   └── page.js           # Main dashboard page
+│   └── globals.css           # Global styles + theming
+├── public/
+├── package.json
+└── README.md
+```
 
-To learn more about Next.js, take a look at the following resources:
+---
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Transaction Format
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Each transaction object follows this structure:
 
-## Deploy on Vercel
+```javascript
+{
+  tno: 1,                      // Transaction number
+  time: "12:30:00",            // Time (HH:MM:SS)
+  amount: 5000,                // Amount in ₹
+  category: "Freelance work",  // Category label
+  type: 1                      // 1 = Income, 0 = Expense
+}
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+---
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Author
+
+Made by **Your Name**  
+[GitHub](https://github.com/your-username) • [LinkedIn](https://linkedin.com/in/your-profile)
